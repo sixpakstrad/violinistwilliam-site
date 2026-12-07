@@ -7,12 +7,31 @@ import { WeddingPackagesAvailability } from "@/components/WeddingPackagesAvailab
 import { readPublishedPageIntro } from "@/lib/supabasePageIntros";
 import { readPublishedPricing } from "@/lib/supabaseSiteContent";
 
+const socialTitle = "Minneapolis Wedding Violinist and String Ensembles";
+const socialDescription =
+  "Live string music you will cherish as you walk down the aisle, and your guests will remember for ceremonies, cocktail hours, dinners, and celebrations.";
+const socialImage = "/media/brahms-stained-glass.jpg";
+
 export const metadata: Metadata = {
-  title: "Wedding & Event String Music | Minneapolis–St. Paul",
+  title: "Minneapolis-St. Paul Wedding and Event Violinist",
   description:
-    "Live string music curated by William Samorey for weddings, ceremonies, cocktail hours, receptions, private events, and special gatherings throughout the Twin Cities and Midwest.",
+    "Live music for weddings, private events, proposals, and memorials in Minneapolis-St. Paul, Minnesota and Wisconsin with solo violin, duos, trios, and string quartets.",
   alternates: {
     canonical: "/weddings-and-events",
+  },
+  openGraph: {
+    title: socialTitle,
+    description: socialDescription,
+    url: "https://violinistwilliam.com/weddings-and-events",
+    siteName: "William Samorey",
+    images: [socialImage],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: socialTitle,
+    description: socialDescription,
+    images: [socialImage],
   },
 };
 

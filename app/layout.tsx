@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Footer } from "@/components/Footer";
@@ -58,6 +59,17 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en">
         <body>
+          <Script id="google-tag-data-layer" strategy="afterInteractive">
+            {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+          </Script>
+          <Script
+            id="google-tag-manager"
+            src="https://www.googletagmanager.com/gtm.js?id=GTM-PKN3ZZSS"
+            strategy="afterInteractive"
+            async
+          />
           <div className="site-background-depth" aria-hidden="true">
             <img
               className="site-background-image"

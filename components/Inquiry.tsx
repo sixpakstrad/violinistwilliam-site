@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 
 type InquiryType =
@@ -958,6 +958,7 @@ export function Inquiry() {
   const [submitError, setSubmitError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submissionInFlight = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -970,7 +971,7 @@ export function Inquiry() {
       return;
     }
 
-    if (isSubmitting) {
+    if (submissionInFlight.current) {
       return;
     }
 
@@ -992,6 +993,7 @@ export function Inquiry() {
     setSubmitError("");
     setSuccessMessage("");
     setSubmittedType(null);
+    submissionInFlight.current = true;
     setIsSubmitting(true);
 
     try {
@@ -1011,6 +1013,18 @@ export function Inquiry() {
         );
       }
 
+      // The honeypot also returns success, but discards the inquiry.
+      if (
+        selectedType === "performance" &&
+        formData.get("eventType") === "Wedding" &&
+        !String(formData.get("website") || "").trim()
+      ) {
+        const trackingWindow = window as Window & { dataLayer?: unknown[] };
+        (trackingWindow.dataLayer ??= []).push({
+          event: "wedding_inquiry_submitted",
+        });
+      }
+
       setSuccessMessage(
         result.message ||
           "Thank you. Your inquiry has been sent. I'll review it and follow up directly.",
@@ -1025,6 +1039,7 @@ export function Inquiry() {
           : "Unable to send this inquiry right now.",
       );
     } finally {
+      submissionInFlight.current = false;
       setIsSubmitting(false);
     }
   };
